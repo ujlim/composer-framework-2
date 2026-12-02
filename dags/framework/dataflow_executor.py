@@ -345,7 +345,7 @@ class DataflowExecutor:
             gcp_conn_id=runtime.get("gcp_conn_id", "google_cloud_default"),
             impersonation_chain=runtime.get("impersonation_chain"),
             poll_interval_seconds=int(options.get("poll_interval_seconds", 30)),
-            job_name_prefix=str(options.get("job_name_prefix", grape_id)),
+            job_name_prefix=str(options.get("job_name_prefix", f"dataflow-{grape_id}")),
             progress_log_interval_seconds=options.get("progress_log_interval_seconds", 60),
             progress_log_details=options.get("progress_log_details", False),
             retries=int(options.get("retries", 1)),
